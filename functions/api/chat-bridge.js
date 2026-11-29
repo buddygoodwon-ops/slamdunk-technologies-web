@@ -23,6 +23,7 @@ const INBOX_ASSISTANTS = {
   139577: 'c13ce732-8d3f-4b7f-b185-783c52580f72', // Americas Best Lenders → Buddy Goodwon Chat Agent (mortgage)
   139833: '5eabf5c1-af1f-42cc-b51e-26e1fb704b35', // BirdRock Commercial → Buddy BirdRock Commercial
   139834: 'f17d5e8f-ef94-4721-87c6-b2f529e3d3e0', // BirdRock Management → Lorne Goodwon BRM Property Management
+  127290: 'c13ce732-8d3f-4b7f-b185-783c52580f72', // BirdRock Funding → Buddy Goodwon Chat Agent (mortgage)
 };
 // Human-readable source label per inbox (Kate spec 10/10: visible channel/source tags).
 const SOURCE_BY_INBOX = {
@@ -30,6 +31,18 @@ const SOURCE_BY_INBOX = {
   139577: 'americasbestlenders.com',
   139833: 'birdrockcommercial.com',
   139834: 'birdrockmanagement.com',
+  127290: 'birdrockfunding.com',
+};
+// Chatwoot account per inbox. Default = env.CHATWOOT_ACCOUNT_ID (Buddy's main account 168818).
+// birdrockfunding.com's WordPress widget is wired to Glenn's personal Chatwoot account
+// (172033, inbox 127290 "LiveChat"); route its API calls to that account. Both accounts are
+// reachable with the same buddy@ devise session. (2026-11-29)
+const ACCOUNT_BY_INBOX = {
+  133705: 168818,
+  139577: 168818,
+  139833: 168818,
+  139834: 168818,
+  127290: 172033,
 };
 // Phone-only tools that must NEVER be offered in a text/chat channel (Kate spec 10/10).
 const PHONE_ONLY_TOOLS = new Set([
@@ -105,9 +118,10 @@ async function getChatwootSession(env) {
   return headers;
 }
 
-async function chatwootApi(env, path, options = {}, externalHeaders = null) {
+async function chatwootApi(env, path, options = {}, externalHeaders = null, accountId = null) {
+  const acct = accountId || env.CHATWOOT_ACCOUNT_ID;
   const doCall = async (headers) =>
-    fetch(`https://app.chatwoot.com/api/v1/accounts/${env.CHATWOOT_ACCOUNT_ID}${path}`, {
+    fetch(`https://app.chatwoot.com/api/v1/accounts/${acct}${path}`, {
       ...options,
       headers: { ...headers, 'content-type': 'application/json', ...(options.headers || {}) },
     });
@@ -204,13 +218,15 @@ async function processMessage(env, message, conversationId, externalHeaders = nu
   if (!VAPI_API_KEY || !CHATWOOT_ACCOUNT_ID) {
     return json({ ok: false, error: 'bridge not configured' }, 500);
   }
+  // Route this conversation to the correct Chatwoot account (defaults to the main account).
+  const accountId = ACCOUNT_BY_INBOX[inboxId] || CHATWOOT_ACCOUNT_ID;
   // Unified person-memory (Kate 10/10/2026): resolve this visitor's ids BEFORE Kate speaks.
   // Stable web key = Chatwoot contact id (persists per browser widget across conversations);
   // attach email/phone when the visitor has shared them so web memory merges with phone/SMS.
   let memMarker = '';
   let channelTag = `[CHANNEL WEB_CHAT - this is a WEBSITE CHAT from ${SOURCE_BY_INBOX[inboxId] || 'a website'}. Not a phone call, not SMS, not email. Capabilities: text replies, links, tools that send chat/SMS/email. You CANNOT transfer a call here - if they need a human/call, offer a callback or take a message instead.]`;
   try {
-    const convRes = await chatwootApi(env, `/conversations/${conversationId}`, {}, externalHeaders);
+    const convRes = await chatwootApi(env, `/conversations/${conversationId}`, {}, externalHeaders, accountId);
     if (convRes.ok) {
       const conv = (await convRes.json()) || {};
       const contact = conv.payload?.contact || conv.contact || {};
@@ -228,7 +244,7 @@ async function processMessage(env, message, conversationId, externalHeaders = nu
         const srcLabel = SOURCE_BY_INBOX[inboxId] || 'website';
         const labels = (conv.payload && conv.payload.labels) || conv.labels || [];
         if (!labels.includes('channel:web_chat')) {
-          await chatwootApi(env, `/conversations/${conversationId}/labels`, { method: 'POST', body: JSON.stringify({ labels: ['channel:web_chat', `source:${srcLabel}`] }) }, externalHeaders);
+          await chatwootApi(env, `/conversations/${conversationId}/labels`, { method: 'POST', body: JSON.stringify({ labels: ['channel:web_chat', `source:${srcLabel}`] }) }, externalHeaders, accountId);
           await chatwootApi(env, `/conversations/${conversationId}/messages`, { method: 'POST', body: JSON.stringify({ content: `Channel: Web Chat
 Source: ${srcLabel}
 Visitor: ${visitorId}
@@ -238,7 +254,7 @@ Display: Kate - Web Chat - ${srcLabel} - ${visitorId}`, message_type: 'outgoing'
     }
   } catch { /* memory marker is best-effort; chat continues without it */ }
   // 1) Pull conversation history from Chatwoot (visitor + agent text messages)
-  const histRes = await chatwootApi(env, `/conversations/${conversationId}/messages`, {}, externalHeaders);
+  const histRes = await chatwootApi(env, `/conversations/${conversationId}/messages`, {}, externalHeaders, accountId);
   if (!histRes.ok) {
     return json({ ok: false, error: `chatwoot history ${histRes.status}` }, 502);
   }
@@ -308,7 +324,7 @@ Display: Kate - Web Chat - ${srcLabel} - ${visitorId}`, message_type: 'outgoing'
   const replyRes = await chatwootApi(env, `/conversations/${conversationId}/messages`, {
     method: 'POST',
     body: JSON.stringify({ content: output, message_type: 'outgoing', private: false }),
-  }, externalHeaders);
+  }, externalHeaders, accountId);
   if (!replyRes.ok) {
     return json({ ok: false, error: `chatwoot reply ${replyRes.status}` }, 502);
   }
