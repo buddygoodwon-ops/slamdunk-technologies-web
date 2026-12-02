@@ -47,3 +47,17 @@
     }
   })();
 })();
+
+/* Legal footer links (Terms of Service + Privacy Policy) — added to every page that loads this script. */
+(function () {
+  if (document.querySelector('.legal-links')) return;
+  var d = document.createElement('div');
+  d.className = 'legal-links';
+  d.setAttribute('role', 'contentinfo');
+  d.style.cssText = 'text-align:center;font:12px/1.6 Inter,ui-sans-serif,system-ui,sans-serif;color:#7b83a8;padding:18px 16px 96px;';
+  var y = new Date().getFullYear();
+  d.innerHTML = '&copy; ' + y + ' SlamDunk Technologies &middot; ' +
+    '<a href="terms.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Terms of Service</a> &middot; ' +
+    '<a href="privacy.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Privacy Policy</a>';
+  document.body.appendChild(d);
+})();
