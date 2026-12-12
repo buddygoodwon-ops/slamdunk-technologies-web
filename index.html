@@ -104,7 +104,7 @@
     .hero-photo-frame .hero-bg-static { display: none; }
     /* Layer 2: real HTML text on small dark-glass cards (behind the words only) */
     .hero-ov-stack { position: absolute; inset: 0; z-index: 2; container-type: size; pointer-events: none; }
-    .hero-photo-frame .hero-ov {
+    .hero-ov-stack .hero-ov {
       position: absolute; pointer-events: auto; box-sizing: border-box;
       background: rgba(8, 13, 26, 0.7);
       -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -147,7 +147,7 @@
     @media (max-width: 700px) {
       /* phones: animation as a top banner, text stacked BELOW it */
       .hero-ov-stack { position: static; container-type: normal; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; pointer-events: auto; }
-      .hero-photo-frame .hero-ov { position: static; max-width: none; }
+      .hero-ov-stack .hero-ov { position: static; max-width: none; }
       .hero-ov-banner { align-items: flex-start; text-align: left; }
       .hero-ov-dash { flex-direction: column; }
       .hero-ov-quote .logos { flex-wrap: wrap; }
