@@ -82,72 +82,75 @@
   <link rel="stylesheet" href="floating-bar.css?v=4">
   <link rel="stylesheet" href="see-like-ai.css?v=3">
   <style>
-    /* ===== Home hero: LAYERED build =====================================
-       Layer 1 (bottom) .hero-bg   -> the animation. GIF now; to move to a
-              text-free video later, swap THIS ONE element (img -> video).
-       Layer 2 (top)    .hero-ov   -> real HTML/CSS text: top pill banner,
-              Today's Impact numbers, and the testimonial quote card. Each
-              sits on a dark panel that masks the scrambled text baked into
-              tonight's GIF, so those baked words never show.
-       .hero-stage is sized to exactly COVER the frame (like object-fit:cover)
-       and is a size-container: overlay positions use IMAGE-space % and all
-       type uses cqw units, so everything stays aligned at every width. */
+    /* ===== Home hero: LAYERED build (clean animation) ====================
+       Layer 1 (bottom) .hero-bg   -> the clean animation (no baked text).
+              GIF now; to move to a text-free video later, swap THIS ONE
+              element (img -> <video>). It COVERS the whole hero box.
+       Layer 2 (top)    .hero-ov   -> real HTML/CSS text on small dark-glass
+              cards (behind the words only) so the office stays visible.
+       .hero-stage / .hero-ov-stack are size-containers: card positions use %
+       and type uses cqw units relative to the hero box, so they align at
+       every width. On phones the cards stack BELOW the animation. */
+    .hero-media { position: relative; display: grid; }   /* hero grid slot (col 2) */
+    .hero-media .hero-photo-frame { clip-path: none; }    /* edge-to-edge: no slanted/black corner */
     .hero-photo-frame .hero-stage {
-      position: absolute; top: 50%; right: 0; transform: translateY(-50%);
-      min-width: 100%; min-height: 100%; aspect-ratio: 2048 / 1152;
-      container-type: size; overflow: hidden;
+      position: absolute; inset: 0; overflow: hidden; container-type: size;
     }
     /* Layer 1: the animation (swappable) */
     .hero-photo-frame .hero-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 100% 50%; display: block; z-index: 1;
+      object-fit: cover; object-position: 50% 50%; display: block; z-index: 1;
     }
     .hero-photo-frame .hero-bg-static { display: none; }
-    /* left scrim: hides the baked left branded panel on any width where it is
-       visible (cropped out on desktop, so zero cost there) */
-    .hero-photo-frame .hero-left-scrim {
-      position: absolute; z-index: 1; left: 0; top: 0; width: 42%; height: 100%;
-      background: linear-gradient(90deg, rgba(7, 12, 24, 1) 0, rgba(7, 12, 24, 1) 95%, rgba(7, 12, 24, 0) 100%);
-    }
-    /* Layer 2: real HTML text overlays on dark masking panels */
+    /* Layer 2: real HTML text on small dark-glass cards (behind the words only) */
+    .hero-ov-stack { position: absolute; inset: 0; z-index: 2; container-type: size; pointer-events: none; }
     .hero-photo-frame .hero-ov {
-      position: absolute; z-index: 2; box-sizing: border-box;
-      background: rgba(7, 12, 24, 0.93);
-      -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-      border: 1px solid rgba(140, 180, 255, 0.14);
-      border-radius: max(8px, 0.9cqw); padding: max(8px, 1.05cqw) max(10px, 1.3cqw);
-      color: #eaf0ff; overflow: hidden;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.24;
+      position: absolute; pointer-events: auto; box-sizing: border-box;
+      background: rgba(8, 13, 26, 0.7);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      border: 1px solid rgba(150, 185, 255, 0.22);
+      border-radius: max(10px, 1.5cqw); padding: max(10px, 1.5cqw) max(12px, 2cqw);
+      color: #eef3ff; overflow: hidden; max-width: 44%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.25;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .30);
     }
     /* top pill banner */
     .hero-ov-banner {
-      left: 58%; top: 2%; width: 39%; height: 9%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 0.2cqw; padding: 0 max(8px, 1cqw);
+      left: 56%; top: 5%;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: .25em;
     }
-    .hero-ov-banner b    { font-size: max(11px, 1.5cqw); font-weight: 700; letter-spacing: .012em; }
-    .hero-ov-banner span { font-size: max(8px, 0.8cqw); opacity: .72; letter-spacing: .05em; }
-    /* dashboard panel: masks the baked workflow monitor + Today's Impact card. */
-    .hero-ov-dash { left: 59%; top: 11%; width: 36%; height: 51%; display: flex; align-items: center; gap: max(8px, 1.7cqw); }
+    .hero-ov-banner b    { font-size: max(13px, 2.3cqw); font-weight: 700; letter-spacing: .01em; }
+    .hero-ov-banner span { font-size: max(10px, 1.25cqw); opacity: .75; letter-spacing: .04em; }
+    /* dashboard card */
+    .hero-ov-dash { left: 54%; top: 30%; display: flex; gap: max(10px, 2cqw); }
     .hero-ov-dash > section { flex: 1 1 0; min-width: 0; }
-    .hero-ov-dash h4 { margin: 0 0 max(5px, 0.9cqw); font-size: max(8px, 0.85cqw); font-weight: 600; letter-spacing: .13em; text-transform: uppercase; opacity: .62; }
-    .dash-flow .step { display: flex; align-items: center; gap: max(5px, 0.65cqw); margin: max(5px, 0.72cqw) 0; font-size: max(10px, 0.92cqw); }
-    .dash-flow .step i { flex: 0 0 auto; width: max(14px, 1.6cqw); height: max(14px, 1.6cqw); border-radius: 50%; background: #2a63ff; color: #fff; font-style: normal; font-weight: 700; font-size: max(8px, 0.8cqw); display: flex; align-items: center; justify-content: center; }
-    .dash-stats .stat { display: flex; align-items: baseline; justify-content: space-between; gap: max(5px, 0.6cqw); margin: max(5px, 0.62cqw) 0; }
-    .dash-stats .stat span { font-size: max(9px, 0.88cqw); opacity: .8; }
-    .dash-stats .stat b { font-size: max(12px, 1.5cqw); font-weight: 700; color: #7cc0ff; white-space: nowrap; }
-    /* testimonial panel: masks the baked ops card + quote card; real HTML quote */
-    .hero-ov-quote { left: 59%; top: 62%; width: 39%; height: 36%; display: flex; flex-direction: column; justify-content: center; }
-    .hero-ov-quote blockquote { margin: 0 0 max(5px, 0.7cqw); font-size: max(11px, 1.1cqw); font-style: italic; color: #f2f6ff; }
-    .hero-ov-quote .by { font-size: max(9px, 0.88cqw); opacity: .82; }
-    .hero-ov-quote .trusted { margin: max(7px, 1cqw) 0 max(4px, 0.45cqw); font-size: max(8px, 0.76cqw); letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
-    .hero-ov-quote .logos { display: flex; gap: max(10px, 1.6cqw); align-items: center; font-weight: 700; font-size: max(9px, 0.92cqw); letter-spacing: .05em; }
+    .hero-ov-dash h4 { margin: 0 0 max(5px, 1cqw); font-size: max(9px, 1.15cqw); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .62; }
+    .dash-flow .step { display: flex; align-items: center; gap: max(6px, 0.9cqw); margin: max(5px, 0.9cqw) 0; font-size: max(11px, 1.45cqw); }
+    .dash-flow .step i { flex: 0 0 auto; width: max(16px, 2.2cqw); height: max(16px, 2.2cqw); border-radius: 50%; background: #2a63ff; color: #fff; font-style: normal; font-weight: 700; font-size: max(9px, 1.2cqw); display: flex; align-items: center; justify-content: center; }
+    .dash-stats .stat { display: flex; align-items: baseline; justify-content: space-between; gap: max(5px, 0.7cqw); margin: max(5px, 0.8cqw) 0; }
+    .dash-stats .stat span { font-size: max(10px, 1.3cqw); opacity: .8; }
+    .dash-stats .stat b { font-size: max(14px, 2.1cqw); font-weight: 700; color: #7cc0ff; white-space: nowrap; }
+    /* testimonial card */
+    .hero-ov-quote { left: 54%; top: 60%; display: flex; flex-direction: column; }
+    .hero-ov-quote blockquote { margin: 0 0 max(5px, 0.8cqw); font-size: max(13px, 1.75cqw); font-style: italic; color: #f4f7ff; }
+    .hero-ov-quote .by { font-size: max(10px, 1.35cqw); opacity: .82; }
+    .hero-ov-quote .trusted { margin: max(8px, 1.2cqw) 0 max(4px, 0.5cqw); font-size: max(9px, 1.15cqw); letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+    .hero-ov-quote .logos { display: flex; gap: max(12px, 2cqw); align-items: center; font-weight: 700; font-size: max(11px, 1.5cqw); letter-spacing: .04em; }
     @media (max-width: 980px) {
-      .hero-ov-banner { left: 50%; top: 3%; width: 48%; height: 8%; }
-      .hero-ov-dash { left: 45%; top: 11%; width: 53%; height: 51%; flex-direction: column; align-items: stretch; gap: max(6px, 0.8cqw); }
-      .hero-ov-dash > section { flex: 0 0 auto; }
-      .hero-ov-quote { left: 58%; top: 62%; width: 40%; height: 34%; }
-      .dash-flow .step, .dash-stats .stat { margin: 2px 0; }
+      /* tablet: glass cards stay over the wide animation */
+      .hero-media { display: block; }
+      .hero-ov-banner { left: 52%; top: 7%; }
+      .hero-ov-dash { left: 50%; top: 30%; }
+      .hero-ov-quote { left: 52%; top: 55%; }
+    }
+    @media (max-width: 700px) {
+      /* phones: animation as a top banner, text stacked BELOW it */
+      .hero-ov-stack { position: static; container-type: normal; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; pointer-events: auto; }
+      .hero-photo-frame .hero-ov { position: static; max-width: none; }
+      .hero-ov-banner { align-items: flex-start; text-align: left; }
+      .hero-ov-dash { flex-direction: column; }
+      .hero-ov-quote .logos { flex-wrap: wrap; }
     }
     /* hero CTA button (real HTML) */
     .hero-copy .hero-cta {
@@ -246,15 +249,18 @@
         </div>
       </div>
 
+      <div class="hero-media">
       <div class="hero-photo-frame">
         <div class="hero-stage">
-          <!-- LAYER 1 - background animation. To move to a text-free video, replace this ONE element with
+          <!-- LAYER 1 - background animation (clean, text-free). To move to a video, replace this ONE element with
                <video class="hero-bg hero-bg-anim" src="assets/hero-loop.mp4" autoplay muted loop playsinline poster="assets/hero.jpg"></video>
                The text layer below needs no changes. -->
-          <img class="hero-bg hero-bg-anim" src="assets/hero-animated.gif" alt="BuddyFetch AI agents at work in a modern office">
+          <img class="hero-bg hero-bg-anim" src="assets/hero-clean.gif" alt="BuddyFetch AI agents at work in a modern office">
           <img class="hero-bg hero-bg-static" src="assets/hero.jpg" alt="" aria-hidden="true">
-          <div class="hero-left-scrim" aria-hidden="true"></div>
-          <!-- LAYER 2 - real HTML/CSS text (dark panels mask any baked text in the GIF) -->
+        </div>
+      </div>
+      <!-- LAYER 2 - real HTML/CSS text on small dark-glass cards (behind the words only) -->
+      <div class="hero-ov-stack">
           <div class="hero-ov hero-ov-banner">
             <b>Plan. Execute. Optimize. Repeat.</b>
             <span>Powered by AI. Driven by Results.</span>
