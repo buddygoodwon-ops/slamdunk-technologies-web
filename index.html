@@ -121,14 +121,14 @@
     }
     /* top pill banner */
     .hero-ov-banner {
-      left: 58%; top: 2%; width: 39%; height: 9.5%;
+      left: 58%; top: 2%; width: 39%; height: 9%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; gap: 0.2cqw; padding: 0 max(8px, 1cqw);
     }
     .hero-ov-banner b    { font-size: max(11px, 1.5cqw); font-weight: 700; letter-spacing: .012em; }
     .hero-ov-banner span { font-size: max(8px, 0.8cqw); opacity: .72; letter-spacing: .05em; }
     /* dashboard panel: masks the baked workflow monitor + Today's Impact card. */
-    .hero-ov-dash { left: 59%; top: 10%; width: 36%; height: 51%; display: flex; gap: max(8px, 1.7cqw); }
+    .hero-ov-dash { left: 59%; top: 11%; width: 36%; height: 51%; display: flex; align-items: center; gap: max(8px, 1.7cqw); }
     .hero-ov-dash > section { flex: 1 1 0; min-width: 0; }
     .hero-ov-dash h4 { margin: 0 0 max(5px, 0.9cqw); font-size: max(8px, 0.85cqw); font-weight: 600; letter-spacing: .13em; text-transform: uppercase; opacity: .62; }
     .dash-flow .step { display: flex; align-items: center; gap: max(5px, 0.65cqw); margin: max(5px, 0.72cqw) 0; font-size: max(10px, 0.92cqw); }
@@ -137,14 +137,14 @@
     .dash-stats .stat span { font-size: max(9px, 0.88cqw); opacity: .8; }
     .dash-stats .stat b { font-size: max(12px, 1.5cqw); font-weight: 700; color: #7cc0ff; white-space: nowrap; }
     /* testimonial panel: masks the baked ops card + quote card; real HTML quote */
-    .hero-ov-quote { left: 59%; top: 61%; width: 39%; height: 37%; display: flex; flex-direction: column; justify-content: center; }
+    .hero-ov-quote { left: 59%; top: 62%; width: 39%; height: 36%; display: flex; flex-direction: column; justify-content: center; }
     .hero-ov-quote blockquote { margin: 0 0 max(5px, 0.7cqw); font-size: max(11px, 1.1cqw); font-style: italic; color: #f2f6ff; }
     .hero-ov-quote .by { font-size: max(9px, 0.88cqw); opacity: .82; }
     .hero-ov-quote .trusted { margin: max(7px, 1cqw) 0 max(4px, 0.45cqw); font-size: max(8px, 0.76cqw); letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
     .hero-ov-quote .logos { display: flex; gap: max(10px, 1.6cqw); align-items: center; font-weight: 700; font-size: max(9px, 0.92cqw); letter-spacing: .05em; }
     @media (max-width: 980px) {
-      .hero-ov-banner { left: 50%; top: 3%; width: 48%; height: 9%; }
-      .hero-ov-dash { left: 45%; top: 11%; width: 53%; height: 51%; flex-direction: column; gap: max(6px, 0.8cqw); }
+      .hero-ov-banner { left: 50%; top: 3%; width: 48%; height: 8%; }
+      .hero-ov-dash { left: 45%; top: 11%; width: 53%; height: 51%; flex-direction: column; align-items: stretch; gap: max(6px, 0.8cqw); }
       .hero-ov-dash > section { flex: 0 0 auto; }
       .hero-ov-quote { left: 58%; top: 62%; width: 40%; height: 34%; }
       .dash-flow .step, .dash-stats .stat { margin: 2px 0; }
