@@ -58,6 +58,7 @@
   var y = new Date().getFullYear();
   d.innerHTML = '&copy; ' + y + ' SlamDunk Technologies &middot; ' +
     '<a href="mismo-plugin.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Latest Products</a> &middot; ' +
+    '<a href="web-design.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Web Design</a> &middot; ' +
     '<a href="terms.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Terms of Service</a> &middot; ' +
     '<a href="privacy.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Privacy Policy</a>';
   document.body.appendChild(d);
