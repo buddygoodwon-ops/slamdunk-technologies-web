@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SlamDunk Ops Room</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2f;--line:#26324f;--txt:#e8eefc;--mut:#93a2c4;--a:#5a7cf7;--b:#2a8ef7}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;height:100%;margin:0 auto;display:flex;flex-direction:column}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(90deg,var(--a),var(--b))}
+h1{font-size:16px;margin:0}.sub{color:var(--mut);font-size:12px}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:10px}.av{width:32px;height:32px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;font-weight:700;background:var(--panel);border:1px solid var(--line)}
+.b{max-width:78%}.meta{font-size:12px;color:var(--mut);margin-bottom:3px}
+.bub{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{flex-direction:row-reverse}.msg.me .bub{background:linear-gradient(90deg,var(--a),var(--b));border:0}
+.f-Kate .av{background:#2b1b3a;border-color:#6b3fa0}.f-Buddy .av{background:#10233f;border-color:#2a8ef7}.f-Slash .av{background:#3a2b1b;border-color:#d98a2b}
+form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}#text{flex:1}
+.status{font-size:12px;color:var(--mut);padding:0 16px 10px}
+#gate{position:fixed;inset:0;background:rgba(6,10,22,.96);display:grid;place-items:center;z-index:9}
+#gate .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:340px;text-align:center}
+#gate h2{margin:0 0 6px}#gate p{color:var(--mut);font-size:13px;margin:0 0 14px}
+.err{color:#ff8a8a;font-size:12px;min-height:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"></div>
+    <div><h1>SlamDunk Ops Room</h1><div class="sub">Glenn &middot; Travis &middot; Kate &middot; Slash &middot; Buddy</div></div>
+    <div class="who"><select id="as"><option>Glenn</option><option>Travis</option></select></div>
+  </header>
+  <div id="msgs"></div>
+  <div class="status" id="st">connecting&hellip;</div>
+  <form id="f"><input id="text" placeholder="Message the room&hellip;" autocomplete="off"><button>Send</button></form>
+</div>
+<div id="gate"><div class="card"><h2>Ops Room</h2><p>Enter the team passcode.</p><input id="pk" type="password" placeholder="Passcode"><div class="err" id="pkerr"></div><div style="margin-top:12px"><button id="go">Enter</button></div></div></div>
+<script>
+var WORKER="https://slamdunk-ops-room.buddygoodwon.workers.dev";
+var WSURL="wss://slamdunk-ops-room.buddygoodwon.workers.dev/room/ws";
+var $=function(s){return document.querySelector(s)};
+var msgs=$('#msgs'),gate=$('#gate');
+var KEY=localStorage.getItem('ops_key')||'';
+function enc(v){return encodeURIComponent(v)}
+function render(m){var me=m.from===$('#as').value;
+ var el=document.createElement('div');el.className='msg f-'+m.from+(me?' me':'');
+ var t=new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ el.innerHTML='<div class="av">'+String(m.from||'?').slice(0,1).toUpperCase()+'</div><div class="b"><div class="meta"></div><div class="bub"></div></div>';
+ el.querySelector('.meta').textContent=m.from+' \u00b7 '+t;
+ el.querySelector('.bub').textContent=m.text;msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;}
+var ws,ready=false,timer=null;
+function connect(){if(timer){clearTimeout(timer)}ready=false;
+ ws=new WebSocket(WSURL+'?key='+enc(KEY));
+ ws.onopen=function(){$('#st').textContent='connected';ready=true;gate.style.display='none'};
+ ws.onclose=function(e){ready=false;if(e&&e.code===1008||e&&e.code===4403){localStorage.removeItem('ops_key');KEY='';gate.style.display='grid';$('#st').textContent='locked'}else{$('#st').textContent='reconnecting\u2026';timer=setTimeout(connect,1500)}};
+ ws.onerror=function(){$('#st').textContent='connection error'};
+ ws.onmessage=function(e){var d=JSON.parse(e.data);if(d.type==='history'){msgs.innerHTML='';d.messages.forEach(render)}else if(d.type==='message'){render(d.message)}};}
+function enter(){var v=($('#pk').value||'').trim();if(!v){return}
+ KEY=v;localStorage.setItem('ops_key',KEY);$('#pkerr').textContent='';connect();}
+$('#go').onclick=enter;
+$('#pk').addEventListener('keydown',function(e){if(e.key==='Enter')enter()});
+$('#f').onsubmit=function(e){e.preventDefault();var t=$('#text').value.trim();if(!t)return;
+ var msg={type:'say',from:$('#as').value,role:'human',text:t};
+ if(ready){ws.send(JSON.stringify(msg))}
+ else{fetch(WORKER+'/room/post?key='+enc(KEY),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(msg)}).catch(function(){})}
+ $('#text').value='';};
+if(KEY){connect()}else{gate.style.display='grid'}
+</script>
+</body>
+</html>
