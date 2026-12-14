@@ -58,7 +58,7 @@ var $=function(s){return document.querySelector(s)};
 var msgs=$('#msgs'),gate=$('#gate');
 var KEY=localStorage.getItem('ops_key')||'';
 function enc(v){return encodeURIComponent(v)}
-var AVATARS={'Buddy':'/assets/buddyfetch-dog-avatar-256.png','Kate':'/assets/av-kate.png','Slash':'/assets/av-slash.png'};
+var AVATARS={'Buddy':'/assets/buddyfetch-dog-avatar-256.png','Kate':'/assets/av-kate-hero.png','Slash':'/assets/av-slash-hero.png'};
 function render(m){var me=m.from===$('#as').value;
  var el=document.createElement('div');el.className='msg f-'+m.from+(me?' me':'');
  var t=new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
