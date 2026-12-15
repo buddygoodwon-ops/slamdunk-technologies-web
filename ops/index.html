@@ -37,6 +37,10 @@ form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}#te
 #gate .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:340px;text-align:center}
 #gate h2{margin:0 0 6px}#gate p{color:var(--mut);font-size:13px;margin:0 0 14px}
 .err{color:#ff8a8a;font-size:12px;min-height:14px}
+.pk-wrap{position:relative;display:block}
+#pk{width:100%;padding-right:42px;box-sizing:border-box}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;padding:5px;cursor:pointer;color:var(--mut);display:grid;place-items:center;line-height:0}
+.eye svg{width:20px;height:20px;display:block}
 </style>
 </head>
 <body>
@@ -50,7 +54,7 @@ form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}#te
   <div class="status" id="st">connecting&hellip;</div>
   <form id="f"><input id="text" placeholder="Message the room&hellip;" autocomplete="off"><button>Send</button></form>
 </div>
-<div id="gate"><div class="card"><h2>Ops Room</h2><p>Enter the team passcode.</p><input id="pk" type="password" placeholder="Passcode"><div class="err" id="pkerr"></div><div style="margin-top:12px"><button id="go">Enter</button></div></div></div>
+<div id="gate"><div class="card"><h2>Ops Room</h2><p>Enter the team passcode.</p><span class="pk-wrap"><input id="pk" type="password" placeholder="Passcode" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="eye" aria-label="Show passcode" title="Show / hide passcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><div class="err" id="pkerr"></div><div style="margin-top:12px"><button id="go">Enter</button></div></div></div>
 <script>
 var WORKER="https://slamdunk-ops-room.buddygoodwon.workers.dev";
 var WSURL="wss://slamdunk-ops-room.buddygoodwon.workers.dev/room/ws";
@@ -76,6 +80,7 @@ function connect(){if(timer){clearTimeout(timer)}ready=false;
 function enter(){var v=($('#pk').value||'').trim();if(!v){return}
  KEY=v;localStorage.setItem('ops_key',KEY);$('#pkerr').textContent='';connect();}
 $('#go').onclick=enter;
+var eye=$('#eye');if(eye){eye.onclick=function(){var p=$('#pk');var show=p.type==='password';p.type=show?'text':'password';eye.setAttribute('aria-label',show?'Hide passcode':'Show passcode');eye.style.color=show?'var(--txt)':'var(--mut)';}}
 $('#pk').addEventListener('keydown',function(e){if(e.key==='Enter')enter()});
 $('#f').onsubmit=function(e){e.preventDefault();var t=$('#text').value.trim();if(!t)return;
  var msg={type:'say',from:$('#as').value,role:'human',text:t};
