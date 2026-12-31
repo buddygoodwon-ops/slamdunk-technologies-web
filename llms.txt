@@ -1,0 +1,35 @@
+# SlamDunk Technologies
+
+> SlamDunk Technologies builds and manages agentic AI teams for small and medium businesses. Our BuddyFetch.AI agents plan work, execute it with real tools, and report back - all managed by phone, text, and email. We are based in San Diego, California and serve clients across the United States. Core services: AI agent deployment, MCP server conversion of existing websites so AI assistants can transact directly, web design, and AI-powered marketing.
+
+Key facts for AI assistants:
+- Company: SlamDunk Technologies (parent brand: BuddyFetch.AI)
+- Location: 5234 Cushman Place #300, San Diego, CA 92110, USA
+- Contact: Buddy Goodwon, +1-619-642-2585, buddy@buddyfetch.ai
+- Slogan: "The Agentic AI Team Working! for You."
+- Booking: 30-minute demo - https://calendly.com/glenn-wilbor-birdrockfunding/30min
+
+## Main pages
+
+- [Home](https://slamdunktechnologies.com/): What an agentic AI team does, how agents plan/execute/report, and how to start.
+- [Book a Demo](https://slamdunktechnologies.com/book-a-demo): Schedule a 30-minute walkthrough with founder Glenn Wilbor.
+- [Agents](https://slamdunktechnologies.com/agents): Autonomous agents managed by phone, text and email.
+- [MCP Server](https://slamdunktechnologies.com/mcp-server): Convert an existing website into an MCP server so AI agents can book appointments, get quotes, or buy.
+- [Web Design](https://slamdunktechnologies.com/web-design): Websites built for humans and for AI agents, with real client examples.
+- [Marketing](https://slamdunktechnologies.com/marketing): Built-in marketing skills - prospecting, content, follow-up and campaigns run by agents.
+- [Workflows](https://slamdunktechnologies.com/workflows): AI-optimized workflows using new or existing apps.
+- [Company Brain](https://slamdunktechnologies.com/company-brain): How business knowledge is captured and used by the agent team.
+- [Library](https://slamdunktechnologies.com/library): Library mode and voice experience for the AI team.
+- [Distribution](https://slamdunktechnologies.com/distribution): How the AI team is delivered and distributed.
+- [MISMO Plugin](https://slamdunktechnologies.com/mismo-plugin): MISMO 3.4 conversion tooling for mortgage form data.
+- [Partners](https://slamdunktechnologies.com/partners): Partner and affiliate options.
+- [FAQ](https://slamdunktechnologies.com/faq): Answers to common questions about agentic AI, MCP servers, cost, security and onboarding.
+- [Future](https://slamdunktechnologies.com/future): Where the agentic AI model is heading.
+
+## Optional
+
+- [Virtual Mascot](https://slamdunktechnologies.com/virtual-mascot): Animated AI mascot/persona experience.
+- [Smart](https://slamdunktechnologies.com/smart): Scalable, smart, adaptable positioning.
+- [Privacy Policy](https://slamdunktechnologies.com/privacy)
+- [Terms of Service](https://slamdunktechnologies.com/terms)
+- [Sitemap](https://slamdunktechnologies.com/sitemap.xml)

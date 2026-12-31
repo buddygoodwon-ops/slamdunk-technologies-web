@@ -73,5 +73,52 @@
         "name": "30-minute demo with Glenn Wilbor"
       }
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://slamdunktechnologies.com/#localbusiness",
+    "name": "SlamDunk Technologies",
+    "url": "https://slamdunktechnologies.com",
+    "telephone": "+1-619-642-2585",
+    "email": "buddy@buddyfetch.ai",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5234 Cushman Place #300",
+      "addressLocality": "San Diego",
+      "addressRegion": "CA",
+      "postalCode": "92110",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "San Diego"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "San Diego County"
+      },
+      {
+        "@type": "State",
+        "name": "California"
+      },
+      {
+        "@type": "Country",
+        "name": "United States"
+      }
+    ],
+    "parentOrganization": {
+      "@id": "https://slamdunktechnologies.com/#organization"
+    },
+    "knowsAbout": [
+      "agentic AI",
+      "AI agents",
+      "MCP server conversion",
+      "AI SEO",
+      "web design",
+      "AI marketing automation"
+    ]
   }
 ]
