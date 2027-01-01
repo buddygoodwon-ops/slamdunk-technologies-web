@@ -60,6 +60,7 @@
     '<a href="mismo-plugin.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Latest Products</a> &middot; ' +
     '<a href="web-design.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Web Design</a> &middot; ' +
     '<a href="terms.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Terms of Service</a> &middot; ' +
-    '<a href="privacy.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Privacy Policy</a>';
+    '<a href="privacy.html" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Privacy Policy</a> &middot; ' +
+    '<a href="https://daky4xweau.zite.so" target="_blank" rel="noopener" style="color:#aab1d1;text-decoration:underline;text-underline-offset:3px">Client Discovery Questionnaire</a>';
   document.body.appendChild(d);
 })();
