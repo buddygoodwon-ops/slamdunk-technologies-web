@@ -10,65 +10,105 @@ Disallow: /indexdiagonalfix
 Disallow: /page-template
 Disallow: /second-home-template
 Disallow: /ops/
+Disallow: /todo
+Disallow: /todo/
 Disallow: /infrastructure/
 Disallow: /cloudflare-chatwoot-vapi/
 
 # --- AI / answer-engine crawlers explicitly welcomed ---
 User-agent: GPTBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Applebot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: CCBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 User-agent: YouBot
 Allow: /
+Disallow: /todo
+Disallow: /todo/
 
 Sitemap: https://slamdunktechnologies.com/sitemap.xml
