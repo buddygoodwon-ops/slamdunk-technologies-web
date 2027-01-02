@@ -1,0 +1,7 @@
+# Team Goals + To Do app. Keep visitors off the marketing-site SPA fallback.
+# Cloudflare Pages cannot proxy an external origin with a 200 rewrite, and the
+# Grok Bot app signs in on goal-todo.apps.grok.bot (host-bound cookies + OAuth).
+# 302 so /todo stays a stable entry URL if the app host changes later.
+/todo    https://goal-todo.apps.grok.bot/  302
+/todo/   https://goal-todo.apps.grok.bot/  302
+/todo/*  https://goal-todo.apps.grok.bot/:splat  302
